@@ -11,6 +11,22 @@ Each installer checks the OS release and refuses unsupported distributions. The 
 
 Clone or extract this repository on the target VM. Execute only the script matching your operating system.
 
+### Optional web browsers
+
+Run the helper on the VM with any combination of `chrome`, `chromium`, and `firefox`.
+
+```bash
+sudo bash scripts/install-browsers.sh chrome chromium firefox
+```
+
+| Argument | Debian 13 | Ubuntu 26.04 |
+| --- | --- | --- |
+| `chrome` | Google Chrome Stable (.deb), amd64 or arm64 | Same |
+| `chromium` | Chromium from APT | Chromium from the Snap Store |
+| `firefox` | Firefox ESR from APT | Firefox from the Snap Store |
+
+The Chrome option downloads Google's official package, which configures APT for future Chrome updates. The Ubuntu Chromium and Firefox options install `snapd` and require access to the Snap Store. Launch installed browsers from the application menu in your remote desktop session.
+
 ### Optional input methods
 
 Run the helper on the VM with one or more of the following arguments.
