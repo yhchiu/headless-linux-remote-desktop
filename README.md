@@ -11,6 +11,32 @@ Each installer checks the OS release and refuses unsupported distributions. The 
 
 Clone or extract this repository on the target VM. Execute only the script matching your operating system.
 
+### Optional input methods
+
+Run the helper on the VM with one or more of the following arguments.
+
+| Argument | Input method |
+| --- | --- |
+| `zh-TW` | Traditional Chinese New Zhuyin |
+| `zh-CN` | Simplified Chinese Intelligent Pinyin |
+| `ja` | Japanese Mozc |
+| `ko` | Korean Hangul |
+| `vi` | Vietnamese Unikey |
+| `cangjie` | Traditional Chinese Cangjie (倉頡) and Quick (速成) |
+| `chewing` | Traditional Chinese Chewing (新酷音) |
+
+For example, install the Korean, Vietnamese, Cangjie/Quick and Chewing engines together with this command.
+
+```bash
+sudo bash scripts/install-input-methods.sh ko vi cangjie chewing
+```
+
+Enable the engines for your own desktop account.
+
+- **Ubuntu GNOME** — Log out and start a fresh session. Open Settings → Keyboard → Input Sources, add the desired engines, and switch with Super+Space.
+- **Debian xrdp** — Run `im-config -n ibus` as the desktop user, log out of the desktop, then log in again. Run `ibus-setup` and add the engines under Input Method.
+- **Debian KasmVNC** — Its launcher bypasses Xsession. In the desktop user's `~/.vnc/xstartup`, add `export GTK_IM_MODULE=ibus QT_IM_MODULE=ibus XMODIFIERS=@im=ibus` before the desktop launch. Start a fresh KasmVNC session, run `ibus-daemon -drx` in its terminal and add the engines with `ibus-setup`. Add that daemon command to your desktop's startup applications for subsequent sessions.
+
 ### Debian 13 — xrdp (XFCE by default)
 
 ```bash
